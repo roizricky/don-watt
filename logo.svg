@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Logo Don Watt">
+  <title>Don Watt</title>
+  <g stroke="#FFB81C" stroke-width="7" stroke-linecap="round">
+    <line x1="60" y1="108" x2="60" y2="116"/>
+    <line x1="14" y1="70" x2="6" y2="70"/>
+    <line x1="106" y1="70" x2="114" y2="70"/>
+    <line x1="27.5" y1="102.5" x2="21.8" y2="108.2"/>
+    <line x1="92.5" y1="102.5" x2="98.2" y2="108.2"/>
+    <line x1="25" y1="40" x2="18" y2="34"/>
+    <line x1="95" y1="40" x2="102" y2="34"/>
+  </g>
+  <circle cx="60" cy="70" r="34" fill="#FFB81C"/>
+  <path d="M66 46 L46 75 H58 L53 96 L75 64 H62 L69 46 Z" fill="#0B1220"/>
+  <g transform="rotate(-9 60 38)" stroke="#FFF3D6" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M41 39 C41 20 46 12 60 12 C74 12 79 20 79 39 Z" fill="#0B1220"/>
+    <ellipse cx="60" cy="40" rx="33" ry="6" fill="#0B1220"/>
+    <rect x="42.2" y="31" width="35.6" height="6" fill="#E09A00" stroke="none"/>
+  </g>
+</svg>

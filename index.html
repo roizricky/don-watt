@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don Watt · Energía solar bien calculada</title>
+<meta name="description" content="Don Watt: dimensionamiento, cotización y propuesta técnico-comercial de sistemas fotovoltaicos para escuelas, hogares y negocios.">
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0B1220;--card:#121A2E;--line:#243050;--txt:#E8EDF7;--mut:#8B97B3;--sun:#FFB81C;--sun2:#E09A00;--cream:#FFF3D6;--ok:#3DDC97}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+  h1,h2,h3,.brand{font-family:Poppins,Inter,system-ui,sans-serif}
+  a{color:inherit}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.45rem;letter-spacing:.5px;text-decoration:none}
+  .brand img{width:52px;height:52px}
+  .brand span{color:var(--sun)}
+  .brand small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:.72rem;letter-spacing:1.5px;color:var(--mut);text-transform:uppercase}
+  .btn{background:var(--sun);color:#111;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:0;font-size:1rem}
+  .btn:hover{background:#ffc94d}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  .btn img{width:20px;height:20px;filter:brightness(0)}
+  .hero{max-width:1120px;margin:0 auto;padding:30px 28px 50px;display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+  .badge{display:inline-block;border:1px solid var(--sun);color:var(--sun);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:18px}
+  h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:0 0 16px}
+  h1 span{color:var(--sun)}
+  .lead{color:var(--mut);font-size:1.1rem;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero img.visual{width:100%;border-radius:24px;border:1px solid var(--line)}
+  section.block{max-width:1120px;margin:0 auto;padding:0 28px 54px}
+  section.block h2{font-size:1.5rem;margin:0 0 6px}
+  section.block p.sub{color:var(--mut);margin:0 0 20px}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .f img{width:42px;height:42px;margin-bottom:8px}
+  .f b{display:block;margin-bottom:4px;font-family:Poppins,sans-serif}
+  .f p{margin:0;color:var(--mut);font-size:.9rem}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:s}
+  .step{background:linear-gradient(160deg,#16213b,#101829);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;top:16px;right:18px;font-family:Poppins;font-weight:800;font-size:2rem;color:#25314f}
+  .step b{font-family:Poppins;display:block;margin-bottom:6px;color:var(--sun)}
+  .step p{margin:0;color:var(--mut);font-size:.92rem}
+  .case{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;align-items:center}
+  .case ul{margin:0;padding-left:18px;color:var(--mut)}
+  .case li{margin:4px 0}
+  .case li b{color:var(--txt)}
+  .palette{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .sw{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--mut)}
+  .sw i{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:inline-block}
+  footer{border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;padding:26px 28px;text-align:center}
+  footer b{color:var(--txt)}
+  @media(max-width:820px){.hero,.case{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./index.html"><img src="./logo.svg" alt="Logo Don Watt"><div>DON <span>WATT</span><small>Ingeniería y consultoría solar</small></div></a>
+  <a class="btn" href="./simulador.html"><img src="./rayo.png" alt="">Abrir simulador</a>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="badge">☀ Energía solar bien calculada</div>
+    <h1>Tu escuela, tu casa o tu negocio, <span>con energía del sol</span> y números claros.</h1>
+    <p class="lead">En Don Watt convertimos el consumo eléctrico de un espacio real en un sistema fotovoltaico con componentes comerciales, compatibilidad eléctrica verificada, presupuesto, ahorro y retorno de inversión. Todo termina en una propuesta en PDF lista para presentar.</p>
+    <div class="cta">
+      <a class="btn" href="./simulador.html"><img src="./rayo.png" alt="">Dimensionar mi sistema</a>
+      <a class="btn ghost" href="./simulador.html#reporte">Ver propuesta PDF</a>
+    </div>
+  </div>
+  <img class="visual" src="./hero.png" alt="Ilustración de un panel solar conectado a una batería bajo el sol">
+</section>
+
+<section class="block">
+  <h2>¿Qué hace el simulador?</h2>
+  <p class="sub">Siete módulos conectados entre sí: cambias un dato y todo se recalcula al instante.</p>
+  <div class="feats">
+    <div class="f"><img src="./consumo.png" alt=""><b>Consumo</b><p>Inventario de equipos, demanda (kW) y energía (kWh por día, mes y año).</p></div>
+    <div class="f"><img src="./paneles.png" alt=""><b>Paneles</b><p>Cantidad de módulos con horas solares pico y arreglo serie/paralelo.</p></div>
+    <div class="f"><img src="./inversor.png" alt=""><b>Inversor</b><p>Inversor híbrido real con verificación de voltajes, corrientes y potencia.</p></div>
+    <div class="f"><img src="./baterias.png" alt=""><b>Baterías</b><p>Banco de litio LiFePO4, configuración y horas de autonomía.</p></div>
+    <div class="f"><img src="./catalogo.png" alt=""><b>Catálogo</b><p>Marcas, modelos, precios, proveedores, ligas y fecha de consulta.</p></div>
+    <div class="f"><img src="./economia.png" alt=""><b>Economía</b><p>Inversión, ahorro anual con tu tarifa (MXN/kWh) y retorno.</p></div>
+    <div class="f"><img src="./reporte.png" alt=""><b>Propuesta PDF</b><p>Documento técnico-comercial con gráficas, listo para imprimir.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Cómo usarlo en 3 pasos</h2>
+  <p class="sub">No necesitas cuenta ni instalar nada; funciona directo en el navegador.</p>
+  <div class="steps">
+    <div class="step"><b>Carga el caso de estudio</b><p>El aula del Grupo 302 (Tec de Monterrey, Campus Sinaloa) ya viene cargada. Puedes cambiar equipos, horas y días.</p></div>
+    <div class="step"><b>Elige componentes</b><p>Escoge panel, inversor y batería del catálogo. El simulador te avisa si algo no es eléctricamente compatible.</p></div>
+    <div class="step"><b>Genera la propuesta</b><p>Escribe tu tarifa en MXN/kWh, revisa el ahorro y presiona “Generar reporte PDF”.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="case">
+    <div>
+      <h2 style="margin-top:0">Caso de estudio: aula escolar</h2>
+      <ul>
+        <li><b>Minisplit tipo cassette de 3 TR</b> (36,000 BTU/h)</li>
+        <li><b>7 luminarias LED industriales</b></li>
+        <li><b>1 proyector</b></li>
+        <li><b>18 contactos</b> (8 en uso promedio: laptops y celulares)</li>
+        <li>Culiacán, Sinaloa · lunes a viernes, 7:00 a 19:00</li>
+      </ul>
+      <p style="margin:18px 0 0"><a class="btn" href="./simulador.html"><img src="./rayo.png" alt="">Ver el caso en el simulador</a></p>
+    </div>
+    <div>
+      <h3 style="margin:0 0 6px">Identidad Don Watt</h3>
+      <p style="color:var(--mut);margin:0 0 8px;font-size:.92rem">“Don” por el trato cercano de un consultor de confianza; “Watt” por la unidad de potencia. Tipografías Poppins (títulos) e Inter (texto).</p>
+      <div class="palette">
+        <span class="sw"><i style="background:#0B1220"></i>Noche #0B1220</span>
+        <span class="sw"><i style="background:#121A2E"></i>Tinta #121A2E</span>
+        <span class="sw"><i style="background:#FFB81C"></i>Ámbar Watt #FFB81C</span>
+        <span class="sw"><i style="background:#E09A00"></i>Ámbar profundo #E09A00</span>
+        <span class="sw"><i style="background:#FFF3D6"></i>Crema #FFF3D6</span>
+        <span class="sw"><i style="background:#3DDC97"></i>Verde ahorro #3DDC97</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Don Watt · Ingeniería y consultoría solar</b> · Proyecto desarrollado por <b>Ricardo Roiz Ibarra</b> (A01744522), Grupo 302 · TE1020 Análisis de Circuitos Eléctricos, Tecnológico de Monterrey, Campus Sinaloa.<br>
+  Los resultados son un dimensionamiento y una cotización preliminar; no constituyen un proyecto ejecutivo autorizado para construcción.
+</footer>
+</body>
+</html>

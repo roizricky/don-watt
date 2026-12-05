@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don Watt · Simulador y cotizador fotovoltaico</title>
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./estilos.css">
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <a class="brand" href="./index.html" title="Inicio Don Watt"><img src="./logo.svg" alt="Logo Don Watt"><div>DON <span>WATT</span><small>Simulador y cotizador fotovoltaico</small></div></a>
+  <div class="topbtns">
+    <button class="btn ghost" id="btnCaso" title="Restablece todos los datos al caso de estudio del aula">↺ Caso de estudio</button>
+    <button class="btn" id="btnPDF"><img src="./reporte.png" alt="">Generar reporte PDF</button>
+  </div>
+</header>
+
+<div class="kbar" id="kbar"></div>
+<nav id="nav"></nav>
+
+<main>
+<!-- ================= PROYECTO ================= -->
+<section id="proyecto">
+  <div class="card">
+    <h2><img class="ic" src="./rayo.png" alt=""> Datos del proyecto</h2>
+    <p class="sub">Estos datos aparecen en la portada del reporte. El caso de estudio ya viene cargado: el aula del Grupo 302.</p>
+    <div class="grid3">
+      <label>Nombre del proyecto<input data-k="proyecto"></label>
+      <label>Cliente<input data-k="cliente"></label>
+      <label>Ubicación<input data-k="ubicacion"></label>
+      <label>Consultor responsable (alumno)<input data-k="alumno"></label>
+      <label>Matrícula<input data-k="matricula"></label>
+      <label>Grupo<input data-k="grupo"></label>
+      <label>Folio de la propuesta<input data-k="folio"></label>
+      <label>Fecha de la propuesta<input type="date" data-k="fecha"></label>
+      <label>Firma de consultor<input data-k="firma"></label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>¿Cómo funciona?</h3>
+    <ol class="howto">
+      <li><b>Consumo:</b> registra los equipos del aula (cantidad, watts y horas al día).</li>
+      <li><b>Paneles:</b> elige el módulo; el simulador calcula cuántos se necesitan con las horas solares pico (HSP) y los acomoda en serie/paralelo.</li>
+      <li><b>Inversor y Baterías:</b> se verifica que voltajes y corrientes sean compatibles y se dimensiona el respaldo.</li>
+      <li><b>Economía:</b> escribe tu tarifa en MXN/kWh y obtén inversión, ahorro y retorno.</li>
+      <li><b>Reporte:</b> presiona <b>Generar reporte PDF</b> y en la ventana de impresión elige “Guardar como PDF”.</li>
+    </ol>
+    <p class="note">Todos los cálculos se hacen en tu navegador. Tus cambios se guardan solo en este navegador; el botón “↺ Caso de estudio” regresa a los datos originales.</p>
+  </div>
+</section>
+
+<!-- ================= CONSUMO ================= -->
+<section id="consumo">
+  <div class="card">
+    <h2><img class="ic" src="./consumo.png" alt=""> Consumo eléctrico del aula</h2>
+    <p class="sub">Potencia (W) es lo que un equipo “jala” en un instante; energía (kWh) es potencia × tiempo. La columna <b>Respaldo</b> marca qué equipos seguirán funcionando con baterías si se va la luz.</p>
+    <div class="grid4">
+      <label>Días de uso al mes<input type="number" min="1" max="31" step="1" data-k="diasMes"></label>
+      <label>Meses de uso al año<input type="number" min="1" max="12" step="1" data-k="mesesAnio"></label>
+    </div>
+    <div class="tablewrap">
+    <table class="eq">
+      <thead><tr><th>Equipo</th><th>Cant.</th><th>Potencia (W)</th><th>Horas/día</th><th>Respaldo</th><th class="r">Potencia total (W)</th><th class="r">Energía (Wh/día)</th><th></th></tr></thead>
+      <tbody id="tbEq"></tbody>
+    </table>
+    </div>
+    <p><button class="btn small" id="btnAdd">+ Agregar equipo</button></p>
+    <div class="note" id="eqNotes"></div>
+  </div>
+  <div class="card">
+    <div class="kpis" id="kpiConsumo"></div>
+    <div class="chart" id="chConsumo"></div>
+    <p class="formula">P = Σ(cantidad × W) · E<sub>día</sub> = Σ(cantidad × W × h) / 1000 · E<sub>mes</sub> = E<sub>día</sub> × días · E<sub>año</sub> = E<sub>mes</sub> × meses</p>
+  </div>
+</section>
+
+<!-- ================= PANELES ================= -->
+<section id="paneles">
+  <div class="card">
+    <h2><img class="ic" src="./paneles.png" alt=""> Paneles solares</h2>
+    <p class="sub">Los 6 modelos vienen de los pallets de SYSCOM. Las horas solares pico (HSP) son las horas equivalentes de sol a 1,000 W/m² que recibe Culiacán en un día promedio.</p>
+    <div class="grid3">
+      <label>Módulo fotovoltaico<select data-k="panelId" id="selPanel"></select></label>
+      <label>Horas solares pico (HSP, h/día)<input type="number" step="0.1" min="1" max="9" data-k="hsp"></label>
+      <label>Rendimiento global del sistema (PR)<input type="number" step="0.01" min="0.5" max="0.95" data-k="pr"></label>
+      <label>Método de dimensionamiento<select data-k="metodo">
+        <option value="diario">Día típico de clases (cubrir el consumo diario)</option>
+        <option value="anual">Balance anual con medición neta CFE</option>
+      </select></label>
+      <label>Cobertura del consumo (%)<input type="number" step="5" min="10" max="150" data-k="cobertura"></label>
+      <label>Arreglo serie/paralelo<select data-k="arregloModo">
+        <option value="auto">Automático (recomendado)</option>
+        <option value="manual">Manual</option>
+      </select></label>
+      <label class="man">Paneles en serie por cadena (Ns)<input type="number" min="1" max="30" step="1" data-k="nsManual"></label>
+      <label class="man">Cadenas en paralelo (Np)<input type="number" min="1" max="8" step="1" data-k="npManual"></label>
+    </div>
+    <details><summary>Temperaturas de diseño (corrección de voltaje)</summary>
+      <div class="grid3">
+        <label>Temperatura mínima ambiente (°C)<input type="number" step="1" data-k="tMin"></label>
+        <label>Temperatura máxima de celda (°C)<input type="number" step="1" data-k="tCellMax"></label>
+      </div>
+    </details>
+  </div>
+  <div class="card">
+    <div class="kpis" id="kpiPaneles"></div>
+    <div class="cols2">
+      <div id="tblArreglo"></div>
+      <div id="svgArreglo"></div>
+    </div>
+    <div id="pasoPaneles" class="steps"></div>
+  </div>
+</section>
+
+<!-- ================= INVERSOR ================= -->
+<section id="inversor">
+  <div class="card">
+    <h2><img class="ic" src="./inversor.png" alt=""> Inversor híbrido</h2>
+    <p class="sub">El inversor convierte la corriente directa (CD) de paneles y baterías en corriente alterna (CA) de 220 V para el aula, y se interconecta con CFE.</p>
+    <div class="grid3"><label>Modelo de inversor<select data-k="inversorId" id="selInv"></select></label></div>
+    <div class="cols2">
+      <div id="tblInv"></div>
+      <div id="dcac"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Verificación de compatibilidad eléctrica</h3>
+    <p class="sub">Cada renglón compara un valor del arreglo fotovoltaico (corregido por temperatura) contra el límite del inversor.</p>
+    <div id="tblChecks"></div>
+  </div>
+</section>
+
+<!-- ================= BATERÍAS ================= -->
+<section id="baterias">
+  <div class="card">
+    <h2><img class="ic" src="./baterias.png" alt=""> Banco de baterías</h2>
+    <p class="sub">Las baterías respaldan las cargas marcadas en <b>Consumo → Respaldo</b> durante un apagón. Son LiFePO4 de 51.2 V, compatibles con el bus de 48 V del inversor.</p>
+    <div class="grid3">
+      <label>Modelo de batería<select data-k="bateriaId" id="selBat"></select></label>
+      <label>Autonomía deseada (horas de respaldo)<input type="number" min="0.5" max="48" step="0.5" data-k="autonomia"></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="kpis" id="kpiBat"></div>
+    <div class="cols2">
+      <div id="tblBat"></div>
+      <div id="svgBat"></div>
+    </div>
+    <div id="pasoBat" class="steps"></div>
+  </div>
+</section>
+
+<!-- ================= CATÁLOGO ================= -->
+<section id="catalogo">
+  <div class="card">
+    <h2><img class="ic" src="./catalogo.png" alt=""> Catálogo comercial</h2>
+    <p class="sub">Componentes reales con marca, modelo, especificaciones, precio, proveedor, liga y fecha de consulta. Puedes corregir un precio si cambia; el resto de la app se actualiza.</p>
+    <div class="grid3"><label>Nivel de precio SYSCOM para paneles<select data-k="nivelPrecio">
+      <option value="cuenta">Precio de cuenta (mostrado en la captura)</option>
+      <option value="especial">Precio especial</option>
+      <option value="lista">Precio de lista</option>
+    </select></label></div>
+    <h3>Módulos fotovoltaicos (pallets SYSCOM)</h3>
+    <div class="tablewrap" id="catPaneles"></div>
+    <h3>Inversores híbridos</h3>
+    <div class="tablewrap" id="catInv"></div>
+    <h3>Baterías</h3>
+    <div class="tablewrap" id="catBat"></div>
+    <p class="note" id="catNota"></p>
+  </div>
+</section>
+
+<!-- ================= ECONOMÍA ================= -->
+<section id="economia">
+  <div class="card">
+    <h2><img class="ic" src="./economia.png" alt=""> Evaluación económica</h2>
+    <p class="sub">Escribe el costo de la electricidad que paga el cliente. Lo encuentras en el recibo de CFE (importe ÷ kWh consumidos).</p>
+    <div class="grid3">
+      <label>Costo de la electricidad (MXN/kWh)<input type="number" step="0.05" min="0.5" max="15" data-k="tarifa"></label>
+      <label>Balance del sistema: estructura, cableado, protecciones e instalación (% del equipo)<input type="number" step="1" min="0" max="80" data-k="bos"></label>
+      <label>IVA (%)<input type="number" step="1" min="0" max="30" data-k="iva"></label>
+      <label>¿Quién aprovecha la energía que el aula no usa?<select data-k="excedentes">
+        <option value="campus">El resto del campus (mismo medidor)</option>
+        <option value="perdidos">Nadie: medidor propio del aula (se pierde)</option>
+      </select></label>
+      <label>Aumento anual de la tarifa (%)<input type="number" step="0.5" min="0" max="15" data-k="incTarifa"></label>
+      <label>Degradación anual de paneles (%)<input type="number" step="0.05" min="0" max="2" data-k="degradacion"></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="kpis" id="kpiEco"></div>
+    <div id="tblPresupuesto"></div>
+  </div>
+  <div class="card">
+    <div class="cols2">
+      <div><h3>Generación vs consumo mensual</h3><div class="chart" id="chMensual"></div></div>
+      <div><h3>Flujo de efectivo acumulado (25 años)</h3><div class="chart" id="chFlujo"></div></div>
+    </div>
+    <div id="pasoEco" class="steps"></div>
+  </div>
+</section>
+
+<!-- ================= REPORTE ================= -->
+<section id="reporte">
+  <div class="card">
+    <h2><img class="ic" src="./reporte.png" alt=""> Propuesta técnico-comercial en PDF</h2>
+    <p class="sub">El reporte se arma automáticamente con los datos y resultados actuales del simulador, con la identidad visual de Don Watt.</p>
+    <p><button class="btn big" id="btnPDF2"><img src="./reporte.png" alt="">Generar, descargar o imprimir reporte PDF</button></p>
+    <p class="note">En la ventana de impresión elige <b>Destino: Guardar como PDF</b>, tamaño <b>Carta</b> y activa <b>Gráficos de fondo</b> para conservar los colores. En celular usa “Compartir → Imprimir”.</p>
+    <h3>Contenido del reporte</h3>
+    <ol class="toc">
+      <li>Portada con marca, logotipo, cliente y datos del alumno responsable</li>
+      <li>Resumen ejecutivo</li>
+      <li>Análisis del consumo eléctrico del aula</li>
+      <li>Sistema fotovoltaico recomendado y verificación eléctrica</li>
+      <li>Especificaciones técnicas de los componentes</li>
+      <li>Presupuesto</li>
+      <li>Ahorro energético y económico, y periodo de recuperación</li>
+      <li>Supuestos y limitaciones del modelo</li>
+      <li>Anexos y referencias técnicas (fórmulas, fuentes y fechas de consulta)</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">Preparado por <b id="ftFirma"></b> · Don Watt, ingeniería y consultoría solar · Resultados preliminares; no constituyen un proyecto ejecutivo autorizado para construcción.</footer>
+</div>
+
+<!-- Contenedor del reporte imprimible -->
+<div id="report"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
