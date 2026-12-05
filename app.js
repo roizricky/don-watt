@@ -724,7 +724,7 @@ function buildReport() {
       <tr><td>Serie / paralelo</td><td>V = Ns·V<sub>panel</sub> ; I = Np·I<sub>panel</sub> ; P = V·I</td></tr>
       <tr><td>Corrección térmica</td><td>Voc(T) = Voc·[1 + β<sub>Voc</sub>(T − 25 °C)]</td></tr>
       <tr><td>Banco de baterías</td><td>E<sub>nom</sub> = P<sub>resp</sub>·t / (DoD·η<sub>bat</sub>·η<sub>inv</sub>) = ${fmt(R.eBatNomReq, 2)} kWh → ${R.nb} baterías</td></tr>
-      <tr><td>Ahorro / recuperación</td><td>A = min(E<sub>gen</sub>, E<sub>cons</sub>)·tarifa ; PRI = Inversión / A</td></tr></tbody></table>
+      <tr><td>Ahorro / recuperación</td><td>${S.excedentes === "campus" ? "A = E<sub>gen</sub>·tarifa (el campus usa el sobrante)" : "A = min(E<sub>gen</sub>, E<sub>cons</sub>)·tarifa"} = ${mxn(R.ahorroAnio)} ; PRI = Inversión / A = ${isFinite(R.payback) ? fmt(R.payback, 2) : "—"} años</td></tr></tbody></table>
     <h3>B. Fuentes y fechas de consulta (${FECHA_CONSULTA})</h3>
     <ol style="font-size:8.6pt">
       <li>SYSCOM, pallet ${p.sku}: <a href="${p.url}">${p.url}</a>; ficha técnica: <a href="${p.ficha}">${p.ficha}</a></li>
