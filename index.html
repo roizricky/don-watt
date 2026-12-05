@@ -3,133 +3,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Don Watt · Energía solar bien calculada</title>
-<meta name="description" content="Don Watt: dimensionamiento, cotización y propuesta técnico-comercial de sistemas fotovoltaicos para escuelas, hogares y negocios.">
+<title>Don Watt | Ingeniería y consultoría solar</title>
+<meta name="description" content="Don Watt dimensiona y cotiza sistemas solares con componentes reales, verificación eléctrica y una propuesta en PDF lista para firmar.">
+<meta name="theme-color" content="#0B1B33">
 <link rel="icon" href="./logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0B1220;--card:#121A2E;--line:#243050;--txt:#E8EDF7;--mut:#8B97B3;--sun:#FFB81C;--sun2:#E09A00;--cream:#FFF3D6;--ok:#3DDC97}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
-  h1,h2,h3,.brand{font-family:Poppins,Inter,system-ui,sans-serif}
-  a{color:inherit}
-  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.45rem;letter-spacing:.5px;text-decoration:none}
-  .brand img{width:52px;height:52px}
-  .brand span{color:var(--sun)}
-  .brand small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:.72rem;letter-spacing:1.5px;color:var(--mut);text-transform:uppercase}
-  .btn{background:var(--sun);color:#111;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:0;font-size:1rem}
-  .btn:hover{background:#ffc94d}
-  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-  .btn img{width:20px;height:20px;filter:brightness(0)}
-  .hero{max-width:1120px;margin:0 auto;padding:30px 28px 50px;display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
-  .badge{display:inline-block;border:1px solid var(--sun);color:var(--sun);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:18px}
-  h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:0 0 16px}
-  h1 span{color:var(--sun)}
-  .lead{color:var(--mut);font-size:1.1rem;margin:0 0 26px}
-  .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .hero img.visual{width:100%;border-radius:24px;border:1px solid var(--line)}
-  section.block{max-width:1120px;margin:0 auto;padding:0 28px 54px}
-  section.block h2{font-size:1.5rem;margin:0 0 6px}
-  section.block p.sub{color:var(--mut);margin:0 0 20px}
-  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-  .f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-  .f img{width:42px;height:42px;margin-bottom:8px}
-  .f b{display:block;margin-bottom:4px;font-family:Poppins,sans-serif}
-  .f p{margin:0;color:var(--mut);font-size:.9rem}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:s}
-  .step{background:linear-gradient(160deg,#16213b,#101829);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
-  .step:before{counter-increment:s;content:counter(s);position:absolute;top:16px;right:18px;font-family:Poppins;font-weight:800;font-size:2rem;color:#25314f}
-  .step b{font-family:Poppins;display:block;margin-bottom:6px;color:var(--sun)}
-  .step p{margin:0;color:var(--mut);font-size:.92rem}
-  .case{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;align-items:center}
-  .case ul{margin:0;padding-left:18px;color:var(--mut)}
-  .case li{margin:4px 0}
-  .case li b{color:var(--txt)}
-  .palette{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-  .sw{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--mut)}
-  .sw i{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:inline-block}
-  footer{border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;padding:26px 28px;text-align:center}
-  footer b{color:var(--txt)}
-  @media(max-width:820px){.hero,.case{grid-template-columns:1fr}}
+/* Don Watt: Tinta #0B1B33, Cielo #F4F7FB, Ámbar Watt #FFB81C, Ámbar profundo #B87A00, Azul red #2D5BD8, Verde ahorro #12946A */
+:root{--ink:#0B1B33;--ink2:#33415C;--mut:#5E6B85;--sky:#F4F7FB;--paper:#FFFFFF;--line:#DCE3EE;--sun:#FFB81C;--sun-d:#B87A00;--grid:#2D5BD8;--save:#12946A;--wide:125%}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;font-stretch:100%;color:var(--ink);background:var(--sky);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--grid);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.display{font-stretch:var(--wide);font-weight:800;letter-spacing:-.02em;line-height:1.02}
+.num{font-variant-numeric:tabular-nums}
+
+/* Navegación */
+.nav{position:sticky;top:0;z-index:30;background:rgba(244,247,251,.86);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-stretch:var(--wide);font-weight:800;font-size:1.22rem;letter-spacing:-.01em}
+.brand img{width:40px;height:40px}
+.links{display:flex;gap:30px;font-size:.96rem;color:var(--ink2)}
+.links a{text-decoration:none}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:650;font-size:.98rem;text-decoration:none;border-radius:999px;padding:13px 22px;border:1.5px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#1A2D4F}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-sun:hover{background:#FFC845}
+.btn-line{border-color:var(--line);background:var(--paper)}
+.btn-line:hover{border-color:var(--ink)}
+
+/* Hero */
+.hero{padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,4.3vw,3.55rem);margin:0 0 22px}
+.hero p.lead{font-size:1.2rem;color:var(--ink2);max-width:33ch;margin:0 0 34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:.92rem;color:var(--mut)}
+.trust strong{display:block;color:var(--ink);font-stretch:var(--wide);font-weight:700;font-size:1.02rem;margin-top:6px;letter-spacing:.01em}
+
+.day{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:26px 26px 22px;box-shadow:0 30px 60px -30px rgba(11,27,51,.28)}
+.day header{display:flex;flex-direction:column;gap:12px;margin-bottom:4px}
+.day h2{font-size:1.08rem;margin:0;font-weight:700}
+.day header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.legend{display:flex;gap:16px;font-size:.84rem;color:var(--ink2);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.day svg{display:block;width:100%;height:auto;margin-top:10px}
+.day .figs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border-top:1px solid var(--line)}
+.day .figs div{padding:14px 4px 2px}
+.day .figs div+div{border-left:1px solid var(--line);padding-left:16px}
+.day .figs b{display:block;font-stretch:var(--wide);font-size:1.4rem;font-weight:750;letter-spacing:-.01em}
+.day .figs span{font-size:.86rem;color:var(--mut)}
+
+/* Secciones */
+section.block{padding:96px 0}
+.head{max-width:640px;margin-bottom:48px}
+.head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin:0 0 14px}
+.head p{margin:0;color:var(--ink2);font-size:1.1rem}
+
+/* Proceso (secuencia real) */
+.process{background:var(--ink);color:#E9EEF7}
+.process .head p{color:#AEB9CF}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #2A3B5C}
+.steps li{padding:26px 22px 8px 0;position:relative}
+.steps li+li{padding-left:22px;border-left:1px solid #2A3B5C}
+.steps .n{font-stretch:var(--wide);font-weight:800;font-size:2.6rem;color:var(--sun);line-height:1}
+.steps h3{font-size:1.06rem;margin:18px 0 8px;font-weight:700;color:#fff}
+.steps p{margin:0;color:#AEB9CF;font-size:.95rem}
+
+/* Caso de estudio */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px}
+.panel h3{margin:0 0 4px;font-size:1.15rem}
+.panel>p{margin:0 0 18px;color:var(--mut);font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+th{font-weight:600;color:var(--mut);text-align:left;font-size:.86rem;padding:0 0 10px;border-bottom:1.5px solid var(--ink)}
+td{padding:12px 0;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right}
+tfoot td{font-weight:700;border-bottom:0}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grid);border-radius:3px}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.result div{padding:16px 0}
+.result div:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+.result div:nth-child(n+3){border-top:1px solid var(--line)}
+.result b{display:block;font-stretch:var(--wide);font-size:1.5rem;font-weight:750;letter-spacing:-.01em}
+.result span{font-size:.88rem;color:var(--mut)}
+.result .save b{color:var(--save)}
+
+/* Componentes */
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:22px;background:var(--paper);overflow:hidden}
+.part{padding:30px 28px}
+.part+.part{border-left:1px solid var(--line)}
+.part .kind{font-size:.9rem;color:var(--mut)}
+.part h3{font-stretch:var(--wide);font-size:1.3rem;margin:6px 0 4px;font-weight:750;letter-spacing:-.01em}
+.part .model{font-size:.95rem;color:var(--ink2);margin:0 0 18px}
+.part dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:.93rem}
+.part dt{color:var(--mut)}
+.part dd{margin:0;text-align:right;font-weight:600}
+.part .src{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--mut)}
+.note{margin-top:18px;font-size:.92rem;color:var(--mut);max-width:70ch}
+
+/* Propuesta */
+.proposal{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.proposal ul{list-style:none;padding:0;margin:0 0 30px}
+.proposal li{padding:11px 0 11px 30px;border-bottom:1px solid var(--line);position:relative}
+.proposal li:before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,184,28,.22)}
+.sheets{position:relative;height:440px;max-width:560px}
+.sheet{position:absolute;width:300px;height:388px;border-radius:10px;background:#fff;box-shadow:0 24px 50px -22px rgba(11,27,51,.35);border:1px solid var(--line);overflow:hidden}
+.sheet.s1{left:0;top:30px;transform:rotate(-4deg);background:var(--ink);color:#fff;padding:28px 24px}
+.sheet.s2{left:250px;top:10px;transform:rotate(3deg);padding:22px 22px}
+.s1 img{width:48px}
+.s1 .t{font-stretch:var(--wide);font-weight:800;font-size:1.3rem;line-height:1.08;margin-top:96px;max-width:215px}
+.s1 .t span{display:block;color:var(--sun);font-size:1.05rem;margin-top:8px}
+.s1 .m{position:absolute;bottom:24px;left:24px;width:200px;font-size:.72rem;color:#AEB9CF;border-top:2px solid var(--sun);padding-top:10px}
+.s2 .rh{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--sun);padding-bottom:6px;font-stretch:var(--wide);font-weight:800;font-size:.8rem}
+.s2 .rh img{width:20px;vertical-align:-5px;margin-right:4px}
+.s2 h4{margin:14px 0 8px;font-size:.92rem}
+.s2 .k{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.s2 .k div{border-left:3px solid var(--sun);background:#FFF9EB;padding:5px 7px;border-radius:4px;font-size:.62rem;color:var(--mut)}
+.s2 .k b{display:block;color:var(--ink);font-size:.86rem}
+.s2 .ln{height:6px;background:var(--line);border-radius:3px;margin:9px 0}
+.s2 svg{width:100%;margin-top:6px}
+
+/* Cierre */
+.closing{background:var(--paper);border-top:1px solid var(--line)}
+.closing .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.closing h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0;max-width:22ch}
+footer{background:var(--ink);color:#AEB9CF;font-size:.9rem;padding:46px 0}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+footer .brand{color:#fff;margin-bottom:12px}
+footer p{margin:0 0 8px;max-width:58ch}
+footer strong{color:#fff;font-weight:600}
+
+/* Movimiento: una sola secuencia al cargar */
+.sunpath{offset-path:path("M60 230 Q 350 -40 640 230");offset-distance:0%;animation:sun 2.6s cubic-bezier(.45,.05,.3,1) .3s forwards}
+@keyframes sun{to{offset-distance:50%}}
+.gen-area{clip-path:inset(0 100% 0 0);animation:reveal 2.6s cubic-bezier(.45,.05,.3,1) .3s forwards}
+@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.sunpath{animation:none;offset-distance:50%}.gen-area{animation:none;clip-path:none}}
+
+@media(max-width:980px){
+  .hero .wrap,.case,.proposal{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li+li{border-left:0;padding-left:0}
+  .steps li{border-bottom:1px solid #2A3B5C;padding-right:0}
+  .parts{grid-template-columns:1fr}
+  .part+.part{border-left:0;border-top:1px solid var(--line)}
+  .links{display:none}
+  .sheets{height:420px;max-width:480px}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .hero{padding:36px 0 60px}
+  section.block{padding:64px 0}
+  .steps{grid-template-columns:1fr}
+  .day{padding:18px}
+  .day .figs b{font-size:1.08rem}
+  .day .figs div+div{padding-left:10px}
+  .sheet{width:240px;height:320px}
+  .sheet.s2{left:100px;top:40px}
+  .nav .btn{padding:10px 16px;font-size:.9rem}
+}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="./index.html"><img src="./logo.svg" alt="Logo Don Watt"><div>DON <span>WATT</span><small>Ingeniería y consultoría solar</small></div></a>
-  <a class="btn" href="./simulador.html"><img src="./rayo.png" alt="">Abrir simulador</a>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="./index.html"><img src="./logo.svg" alt="">Don Watt</a>
+    <div class="links">
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#caso">Caso de estudio</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#propuesta">Propuesta PDF</a>
+    </div>
+    <a class="btn btn-primary" href="./simulador.html">Abrir simulador</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="display">Energía solar dimensionada con números que puedes revisar.</h1>
+      <p class="lead">Medimos lo que consume tu espacio, elegimos paneles, inversor y baterías que existen en el mercado mexicano, verificamos que sean compatibles y te entregamos una propuesta con inversión, ahorro y retorno.</p>
+      <div class="cta">
+        <a class="btn btn-sun" href="./simulador.html">Dimensionar un sistema</a>
+        <a class="btn btn-line" href="#caso">Ver el caso del aula 302</a>
+      </div>
+      <div class="trust">Trabajamos con componentes de fabricantes de primer nivel
+        <strong>LONGi &nbsp; Leapton &nbsp; Hoymiles &nbsp; Pytes</strong>
+      </div>
+    </div>
+
+    <figure class="day" aria-label="Gráfica de un día típico en el aula 302: generación solar contra consumo">
+      <header>
+        <div><h2>Un día de clases en el aula 302</h2><p>Culiacán, Sinaloa. Sistema de 6.45 kWp.</p></div>
+        <div class="legend"><span><i style="background:var(--sun)"></i>Generación solar</span><span><i style="background:var(--grid)"></i>Consumo del aula</span></div>
+      </header>
+      <svg viewBox="0 55 660 235" role="img" aria-hidden="true">
+        <g font-family="Archivo,sans-serif" font-size="15" fill="#5E6B85">
+          <line x1="60" y1="230" x2="640" y2="230" stroke="#0B1B33" stroke-width="1.2"/>
+          <line x1="60" y1="153" x2="640" y2="153" stroke="#DCE3EE"/>
+          <line x1="60" y1="76" x2="640" y2="76" stroke="#DCE3EE"/>
+          <text x="50" y="234" text-anchor="end">0</text>
+          <text x="50" y="157" text-anchor="end">2.5</text>
+          <text x="50" y="80" text-anchor="end">5 kW</text>
+          <text x="60" y="252" text-anchor="middle">7:00</text>
+          <text x="205" y="252" text-anchor="middle">10:00</text>
+          <text x="350" y="252" text-anchor="middle">13:00</text>
+          <text x="495" y="252" text-anchor="middle">16:00</text>
+          <text x="636" y="252" text-anchor="end">19:00</text>
+        </g>
+        <path id="gen" class="gen-area" d="" fill="rgba(255,184,28,.35)" stroke="#FFB81C" stroke-width="2.5"/>
+        <path id="load" d="" fill="none" stroke="#2D5BD8" stroke-width="2.5" stroke-linejoin="round"/>
+        <g class="sunpath"><circle r="13" fill="#FFB81C"/><circle r="22" fill="rgba(255,184,28,.25)"/></g>
+        <text x="345" y="280" font-family="Archivo,sans-serif" font-size="13" fill="#5E6B85" text-anchor="middle">Lo que el aula no usa lo aprovecha el resto del campus; lo que falta lo pone la red de CFE.</text>
+      </svg>
+      <div class="figs num">
+        <div><b>29.2 kWh</b><span>generados en un día promedio</span></div>
+        <div><b>27.7 kWh</b><span>consume el aula en un día de clases</span></div>
+        <div><b>5.3 años</b><span>para recuperar la inversión</span></div>
+      </div>
+    </figure>
+  </div>
 </header>
 
-<section class="hero">
-  <div>
-    <div class="badge">☀ Energía solar bien calculada</div>
-    <h1>Tu escuela, tu casa o tu negocio, <span>con energía del sol</span> y números claros.</h1>
-    <p class="lead">En Don Watt convertimos el consumo eléctrico de un espacio real en un sistema fotovoltaico con componentes comerciales, compatibilidad eléctrica verificada, presupuesto, ahorro y retorno de inversión. Todo termina en una propuesta en PDF lista para presentar.</p>
-    <div class="cta">
-      <a class="btn" href="./simulador.html"><img src="./rayo.png" alt="">Dimensionar mi sistema</a>
-      <a class="btn ghost" href="./simulador.html#reporte">Ver propuesta PDF</a>
+<section class="block process" id="proceso">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display">Del recibo de luz a la propuesta firmada</h2>
+      <p>Cada proyecto pasa por las mismas cinco etapas. El simulador las hace en el orden en que un ingeniero las revisaría.</p>
     </div>
-  </div>
-  <img class="visual" src="./hero.png" alt="Ilustración de un panel solar conectado a una batería bajo el sol">
-</section>
-
-<section class="block">
-  <h2>¿Qué hace el simulador?</h2>
-  <p class="sub">Siete módulos conectados entre sí: cambias un dato y todo se recalcula al instante.</p>
-  <div class="feats">
-    <div class="f"><img src="./consumo.png" alt=""><b>Consumo</b><p>Inventario de equipos, demanda (kW) y energía (kWh por día, mes y año).</p></div>
-    <div class="f"><img src="./paneles.png" alt=""><b>Paneles</b><p>Cantidad de módulos con horas solares pico y arreglo serie/paralelo.</p></div>
-    <div class="f"><img src="./inversor.png" alt=""><b>Inversor</b><p>Inversor híbrido real con verificación de voltajes, corrientes y potencia.</p></div>
-    <div class="f"><img src="./baterias.png" alt=""><b>Baterías</b><p>Banco de litio LiFePO4, configuración y horas de autonomía.</p></div>
-    <div class="f"><img src="./catalogo.png" alt=""><b>Catálogo</b><p>Marcas, modelos, precios, proveedores, ligas y fecha de consulta.</p></div>
-    <div class="f"><img src="./economia.png" alt=""><b>Economía</b><p>Inversión, ahorro anual con tu tarifa (MXN/kWh) y retorno.</p></div>
-    <div class="f"><img src="./reporte.png" alt=""><b>Propuesta PDF</b><p>Documento técnico-comercial con gráficas, listo para imprimir.</p></div>
+    <ol class="steps">
+      <li><div class="n">1</div><h3>Consumo</h3><p>Inventario de equipos con watts y horas de uso. Sale la demanda en kW y la energía en kWh.</p></li>
+      <li><div class="n">2</div><h3>Paneles</h3><p>Con las horas solares pico de la ciudad se calcula cuántos módulos hacen falta y cómo conectarlos en serie y paralelo.</p></li>
+      <li><div class="n">3</div><h3>Inversor y baterías</h3><p>Voltajes corregidos por temperatura y corrientes por entrada contra los límites reales del equipo.</p></li>
+      <li><div class="n">4</div><h3>Inversión y ahorro</h3><p>Precios de proveedores mexicanos, tu tarifa en MXN/kWh y el año en que el sistema se paga solo.</p></li>
+      <li><div class="n">5</div><h3>Propuesta</h3><p>Un PDF con portada, resumen, presupuesto, gráficas, supuestos y referencias, listo para imprimir.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="block">
-  <h2>Cómo usarlo en 3 pasos</h2>
-  <p class="sub">No necesitas cuenta ni instalar nada; funciona directo en el navegador.</p>
-  <div class="steps">
-    <div class="step"><b>Carga el caso de estudio</b><p>El aula del Grupo 302 (Tec de Monterrey, Campus Sinaloa) ya viene cargada. Puedes cambiar equipos, horas y días.</p></div>
-    <div class="step"><b>Elige componentes</b><p>Escoge panel, inversor y batería del catálogo. El simulador te avisa si algo no es eléctricamente compatible.</p></div>
-    <div class="step"><b>Genera la propuesta</b><p>Escribe tu tarifa en MXN/kWh, revisa el ahorro y presiona “Generar reporte PDF”.</p></div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="case">
-    <div>
-      <h2 style="margin-top:0">Caso de estudio: aula escolar</h2>
-      <ul>
-        <li><b>Minisplit tipo cassette de 3 TR</b> (36,000 BTU/h)</li>
-        <li><b>7 luminarias LED industriales</b></li>
-        <li><b>1 proyector</b></li>
-        <li><b>18 contactos</b> (8 en uso promedio: laptops y celulares)</li>
-        <li>Culiacán, Sinaloa · lunes a viernes, 7:00 a 19:00</li>
-      </ul>
-      <p style="margin:18px 0 0"><a class="btn" href="./simulador.html"><img src="./rayo.png" alt="">Ver el caso en el simulador</a></p>
+<section class="block" id="caso">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display">Caso de estudio: un aula del Tec, Campus Sinaloa</h2>
+      <p>Un salón de clases típico en Culiacán, abierto de lunes a viernes de 7:00 a 19:00 y ocupado cerca de la mitad del tiempo.</p>
     </div>
-    <div>
-      <h3 style="margin:0 0 6px">Identidad Don Watt</h3>
-      <p style="color:var(--mut);margin:0 0 8px;font-size:.92rem">“Don” por el trato cercano de un consultor de confianza; “Watt” por la unidad de potencia. Tipografías Poppins (títulos) e Inter (texto).</p>
-      <div class="palette">
-        <span class="sw"><i style="background:#0B1220"></i>Noche #0B1220</span>
-        <span class="sw"><i style="background:#121A2E"></i>Tinta #121A2E</span>
-        <span class="sw"><i style="background:#FFB81C"></i>Ámbar Watt #FFB81C</span>
-        <span class="sw"><i style="background:#E09A00"></i>Ámbar profundo #E09A00</span>
-        <span class="sw"><i style="background:#FFF3D6"></i>Crema #FFF3D6</span>
-        <span class="sw"><i style="background:#3DDC97"></i>Verde ahorro #3DDC97</span>
+    <div class="case">
+      <div class="panel">
+        <h3>Lo que hay en el salón</h3>
+        <p>Energía de un día de clases, en kWh.</p>
+        <table class="num">
+          <thead><tr><th>Equipo</th><th class="r">Cant.</th><th class="r">kWh/día</th></tr></thead>
+          <tbody>
+            <tr><td>Minisplit cassette de 3 toneladas<div class="bar"><i style="width:75.8%"></i></div></td><td class="r">1</td><td class="r">21.00</td></tr>
+            <tr><td>Luminarias LED industriales<div class="bar"><i style="width:7.6%"></i></div></td><td class="r">7</td><td class="r">2.10</td></tr>
+            <tr><td>Proyector<div class="bar"><i style="width:5.4%"></i></div></td><td class="r">1</td><td class="r">1.50</td></tr>
+            <tr><td>Contactos en uso, de 18 instalados<div class="bar"><i style="width:11.3%"></i></div></td><td class="r">8</td><td class="r">3.12</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td></td><td class="r">27.72</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Lo que proponemos</h3>
+        <p>Sistema híbrido conectado a CFE, con respaldo para luces, proyector y contactos.</p>
+        <div class="result num">
+          <div><b>10 paneles</b><span>LONGi de 645 W, 2 cadenas de 5</span></div>
+          <div><b>6 kW</b><span>inversor híbrido Hoymiles</span></div>
+          <div><b>10.24 kWh</b><span>2 baterías Pytes, 7.3 h de respaldo</span></div>
+          <div><b>$157,967</b><span>inversión con IVA</span></div>
+          <div class="save"><b>$29,822</b><span>de ahorro al año</span></div>
+          <div class="save"><b>5.3 años</b><span>para recuperar la inversión</span></div>
+        </div>
+        <p style="margin:22px 0 0"><a class="btn btn-primary" href="./simulador.html">Abrir el caso en el simulador</a></p>
       </div>
     </div>
   </div>
 </section>
 
+<section class="block" id="componentes" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display">Componentes que sí se consiguen</h2>
+      <p>Cada equipo del catálogo tiene marca, modelo, ficha técnica, proveedor, liga y fecha de consulta. El inversor y las baterías están validados como compatibles por el distribuidor.</p>
+    </div>
+    <div class="parts num">
+      <article class="part">
+        <div class="kind">Módulo fotovoltaico</div>
+        <h3>LONGi Hi-MO X10</h3>
+        <p class="model">LR7-72HVH-645M, celda de contacto trasero</p>
+        <dl><dt>Potencia</dt><dd>645 W</dd><dt>Voc / Isc</dt><dd>53.80 V / 15.21 A</dd><dt>Vmp / Imp</dt><dd>44.46 V / 14.51 A</dd><dt>Eficiencia</dt><dd>23.9%</dd></dl>
+        <div class="src">Seis modelos a elegir de pallets SYSCOM, de 540 a 730 W.</div>
+      </article>
+      <article class="part">
+        <div class="kind">Inversor híbrido</div>
+        <h3>Hoymiles HYS</h3>
+        <p class="model">HYS-6.0LV-USG1, salida de 220 V</p>
+        <dl><dt>Potencia CA</dt><dd>6,000 W</dd><dt>Rango MPPT</dt><dd>125 a 500 V</dd><dt>Entradas</dt><dd>2 MPPT de 16 A</dd><dt>Batería</dt><dd>48 V, 100 A</dd></dl>
+        <div class="src">Opción de 9.6 kW para sistemas más grandes.</div>
+      </article>
+      <article class="part">
+        <div class="kind">Batería de litio</div>
+        <h3>Pytes V5°</h3>
+        <p class="model">LiFePO4 con autocalentamiento</p>
+        <dl><dt>Voltaje</dt><dd>51.2 V</dd><dt>Capacidad</dt><dd>100 Ah, 5.12 kWh</dd><dt>Descarga útil</dt><dd>90%</dd><dt>Vida</dt><dd>6,000 ciclos</dd></dl>
+        <div class="src">Compatible con la serie Hoymiles HYS-LV según SYSCOM.</div>
+      </article>
+    </div>
+    <p class="note">Precios consultados el 4 de diciembre de 2026. Paneles con precio de cuenta SYSCOM; inversor y baterías con el mejor precio público encontrado en tiendas mexicanas.</p>
+  </div>
+</section>
+
+<section class="block" id="propuesta" style="padding-top:0">
+  <div class="wrap proposal">
+    <div>
+      <div class="head" style="margin-bottom:28px">
+        <h2 class="display">Una propuesta que el cliente entiende</h2>
+        <p>El reporte se arma solo con los datos del simulador. Lo descargas o lo imprimes desde el navegador.</p>
+      </div>
+      <ul>
+        <li>Resumen ejecutivo en lenguaje claro</li>
+        <li>Análisis del consumo y sistema recomendado</li>
+        <li>Verificación eléctrica, renglón por renglón</li>
+        <li>Presupuesto, ahorro y periodo de recuperación</li>
+        <li>Supuestos, limitaciones y referencias con fecha</li>
+      </ul>
+      <a class="btn btn-primary" href="./simulador.html#reporte">Generar la propuesta</a>
+    </div>
+    <div class="sheets" aria-hidden="true">
+      <div class="sheet s1"><img src="./logo.svg" alt=""><div class="t">Sistema fotovoltaico híbrido para aula escolar<span>6.45 kWp con 10.24 kWh de respaldo</span></div><div class="m">Tecnológico de Monterrey, Campus Sinaloa<br>Preparado por Ricardo Roiz Ibarra</div></div>
+      <div class="sheet s2">
+        <div class="rh"><span><img src="./logo.svg" alt="">Don Watt</span><span style="font-weight:500;font-stretch:100%;color:#5E6B85">Resumen</span></div>
+        <h4>Resumen ejecutivo</h4>
+        <div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:86%"></div>
+        <div class="k" style="margin-top:12px"><div>Inversión<b>$157,967</b></div><div>Ahorro anual<b>$29,822</b></div><div>Paneles<b>10 × 645 W</b></div><div>Recuperación<b>5.3 años</b></div></div>
+        <svg viewBox="0 0 200 80"><rect x="6" y="50" width="14" height="24" fill="#E05252"/><rect x="24" y="56" width="14" height="18" fill="#E05252"/><rect x="42" y="62" width="14" height="12" fill="#E05252"/><rect x="60" y="68" width="14" height="6" fill="#E05252"/><rect x="78" y="62" width="14" height="12" fill="#12946A"/><rect x="96" y="52" width="14" height="22" fill="#12946A"/><rect x="114" y="40" width="14" height="34" fill="#12946A"/><rect x="132" y="28" width="14" height="46" fill="#12946A"/><rect x="150" y="16" width="14" height="58" fill="#12946A"/><rect x="168" y="4" width="14" height="70" fill="#12946A"/></svg>
+        <div class="ln" style="width:70%"></div><div class="ln" style="width:84%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block closing">
+  <div class="wrap">
+    <h2 class="display">¿Cuántos paneles necesita tu espacio?</h2>
+    <a class="btn btn-sun" href="./simulador.html">Dimensionar un sistema</a>
+  </div>
+</section>
+
 <footer>
-  <b>Don Watt · Ingeniería y consultoría solar</b> · Proyecto desarrollado por <b>Ricardo Roiz Ibarra</b> (A01744522), Grupo 302 · TE1020 Análisis de Circuitos Eléctricos, Tecnológico de Monterrey, Campus Sinaloa.<br>
-  Los resultados son un dimensionamiento y una cotización preliminar; no constituyen un proyecto ejecutivo autorizado para construcción.
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./index.html"><img src="./logo.svg" alt="">Don Watt</a>
+      <p>Ingeniería y consultoría solar. Los resultados son un dimensionamiento y una cotización preliminar; no constituyen un proyecto ejecutivo autorizado para construcción.</p>
+    </div>
+    <div>
+      <p>Proyecto desarrollado por <strong>Ricardo Roiz Ibarra</strong>, matrícula A01744522, Grupo 302.</p>
+      <p>TE1020 Análisis de Circuitos Eléctricos, Tecnológico de Monterrey, Campus Sinaloa.</p>
+    </div>
+  </div>
 </footer>
+
+<script>
+// Curvas del día: generación senoidal de 7:00 a 19:00 (área = 29.2 kWh) y consumo por bloques de clase (6 h a 4.62 kW)
+(function(){
+  var X=function(h){return 60+(h-7)*(580/12)}, Y=function(kw){return 230-kw*(154/5)};
+  var d="M"+X(7).toFixed(1)+" 230", P=29.2*Math.PI/(2*12);
+  for(var h=7;h<=19.0001;h+=0.25){d+=" L"+X(h).toFixed(1)+" "+Y(P*Math.sin(Math.PI*(h-7)/12)).toFixed(1);}
+  document.getElementById("gen").setAttribute("d",d+" Z");
+  var blocks=[[7,9],[10,12],[13,14],[16,17]], l="M"+X(7)+" "+Y(0), kw=27.72/6;
+  blocks.forEach(function(b){l+=" L"+X(b[0])+" "+Y(0)+" L"+X(b[0])+" "+Y(kw)+" L"+X(b[1])+" "+Y(kw)+" L"+X(b[1])+" "+Y(0);});
+  document.getElementById("load").setAttribute("d",l+" L"+X(19)+" "+Y(0));
+  var nav=document.getElementById("nav");
+  addEventListener("scroll",function(){nav.classList.toggle("scrolled",scrollY>8);},{passive:true});
+})();
+</script>
 </body>
 </html>

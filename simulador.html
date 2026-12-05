@@ -3,25 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1B33">
 <title>Don Watt · Simulador y cotizador fotovoltaico</title>
 <link rel="icon" href="./logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./estilos.css">
 </head>
 <body>
 <div id="app">
 <header class="top">
-  <a class="brand" href="./index.html" title="Inicio Don Watt"><img src="./logo.svg" alt="Logo Don Watt"><div>DON <span>WATT</span><small>Simulador y cotizador fotovoltaico</small></div></a>
+  <a class="brand" href="./index.html" title="Inicio Don Watt"><img src="./logo.svg" alt="Logo Don Watt"><div>Don Watt<small>Simulador y cotizador fotovoltaico</small></div></a>
   <div class="topbtns">
-    <button class="btn ghost" id="btnCaso" title="Restablece todos los datos al caso de estudio del aula">↺ Caso de estudio</button>
+    <button class="btn ghost" id="btnCaso" title="Restablece todos los datos al caso de estudio del aula">Restablecer caso de estudio</button>
     <button class="btn" id="btnPDF"><img src="./reporte.png" alt="">Generar reporte PDF</button>
   </div>
 </header>
 
 <div class="kbar" id="kbar"></div>
-<nav id="nav"></nav>
+<div class="shell">
+<nav id="nav" aria-label="Módulos del simulador"></nav>
 
 <main>
 <!-- ================= PROYECTO ================= -->
@@ -50,7 +52,7 @@
       <li><b>Economía:</b> escribe tu tarifa en MXN/kWh y obtén inversión, ahorro y retorno.</li>
       <li><b>Reporte:</b> presiona <b>Generar reporte PDF</b> y en la ventana de impresión elige “Guardar como PDF”.</li>
     </ol>
-    <p class="note">Todos los cálculos se hacen en tu navegador. Tus cambios se guardan solo en este navegador; el botón “↺ Caso de estudio” regresa a los datos originales.</p>
+    <p class="note">Todos los cálculos se hacen en tu navegador. Tus cambios se guardan solo en este navegador; el botón “Restablecer caso de estudio” regresa a los datos originales.</p>
   </div>
 </section>
 
@@ -227,6 +229,7 @@
   </div>
 </section>
 </main>
+</div>
 
 <footer class="foot">Preparado por <b id="ftFirma"></b> · Don Watt, ingeniería y consultoría solar · Resultados preliminares; no constituyen un proyecto ejecutivo autorizado para construcción.</footer>
 </div>

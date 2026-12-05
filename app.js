@@ -311,14 +311,14 @@ function compute() {
    --------------------------------------------------------------------- */
 const TH = {
   dark:  { txt:"#E8EDF7", mut:"#8B97B3", grid:"#243050", a:"#FFB81C", b:"#3DDC97", c:"#7AA2FF", neg:"#FF6B6B", bg:"#0B1220" },
-  light: { txt:"#0B1220", mut:"#5B6782", grid:"#E3E7F0", a:"#FFB81C", b:"#1FA971", c:"#3E63C9", neg:"#D93838", bg:"#FFFFFF" }
+  light: { txt:"#0B1B33", mut:"#5E6B85", grid:"#E3E8F0", a:"#FFB81C", b:"#12946A", c:"#2D5BD8", neg:"#D23C3C", bg:"#FFFFFF" }
 };
 function niceStep(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
 function niceScale(v, n = 4) { const st = niceStep(Math.max(v, 1e-9) / n); return { step: st, max: Math.ceil(Math.max(v, 1e-9) / st - 1e-9) * st, k: Math.ceil(Math.max(v, 1e-9) / st - 1e-9) }; }
-function hbars(items, { theme = "dark", unit = "", w = 640, dec = 1 } = {}) {
+function hbars(items, { theme = "light", unit = "", w = 640, dec = 1 } = {}) {
   const t = TH[theme], rowH = 30, left = 230, top = 10, h = top + items.length * rowH + 26;
   const sc = niceScale(Math.max(...items.map(i => i.v), 0.001)), max = sc.max, sx = (w - left - 90) / max;
-  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">`;
+  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Archivo,Arial,sans-serif">`;
   for (let k = 0; k <= sc.k; k++) { const x = left + sx * sc.step * k; s += `<line x1="${x}" y1="${top}" x2="${x}" y2="${h - 22}" stroke="${t.grid}"/><text x="${x}" y="${h - 8}" fill="${t.mut}" font-size="11" text-anchor="middle">${fmt(sc.step * k, sc.step < 1 ? 1 : 0)}</text>`; }
   items.forEach((it, i) => {
     const y = top + i * rowH + 5, bw = Math.max(1, it.v * sx), lab = it.l.length > 34 ? it.l.slice(0, 33) + "…" : it.l;
@@ -328,10 +328,10 @@ function hbars(items, { theme = "dark", unit = "", w = 640, dec = 1 } = {}) {
   });
   return s + `</svg>`;
 }
-function groupBars(labels, series, { theme = "dark", unit = "", w = 640, h = 270 } = {}) {
+function groupBars(labels, series, { theme = "light", unit = "", w = 640, h = 270 } = {}) {
   const t = TH[theme], L = 52, R = 12, T = 30, B = 26, pw = w - L - R, ph = h - T - B;
   const sc = niceScale(Math.max(...series.flatMap(s => s.v), 0.001)), max = sc.max, gw = pw / labels.length, bw = (gw * 0.72) / series.length;
-  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">`;
+  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Archivo,Arial,sans-serif">`;
   for (let k = 0; k <= sc.k; k++) { const y = T + ph - ph * k / sc.k; s += `<line x1="${L}" y1="${y}" x2="${w - R}" y2="${y}" stroke="${t.grid}"/><text x="${L - 6}" y="${y + 4}" fill="${t.mut}" font-size="10.5" text-anchor="end">${fmt(sc.step * k)}</text>`; }
   s += `<text x="${L}" y="12" fill="${t.mut}" font-size="10.5">${esc(unit)}</text>`;
   labels.forEach((lb, i) => {
@@ -341,11 +341,11 @@ function groupBars(labels, series, { theme = "dark", unit = "", w = 640, h = 270
   let lx = w - R - 10; series.slice().reverse().forEach(se => { const tw = se.n.length * 6.2 + 22; lx -= tw; s += `<rect x="${lx}" y="3" width="11" height="11" rx="2" fill="${se.c}"/><text x="${lx + 15}" y="13" fill="${t.txt}" font-size="11">${esc(se.n)}</text>`; });
   return s + `</svg>`;
 }
-function cashChart(flujo, { theme = "dark", w = 640, h = 270, payback = null } = {}) {
+function cashChart(flujo, { theme = "light", w = 640, h = 270, payback = null } = {}) {
   const t = TH[theme], L = 62, R = 12, T = 18, B = 26, pw = w - L - R, ph = h - T - B;
   const vals = flujo.map(f => f.acum), mx = Math.max(...vals, 1), mn = Math.min(...vals, 0);
   const st = niceStep((mx - mn) / 5), top = Math.ceil(mx / st) * st, bot = Math.floor(mn / st) * st, rng = (top - bot) || 1, Y = v => T + ph * (top - v) / rng, bw = pw / flujo.length;
-  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">`;
+  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Archivo,Arial,sans-serif">`;
   for (let v = bot; v <= top + 1e-6; v += st) { const y = Y(v); s += `<line x1="${L}" y1="${y}" x2="${w - R}" y2="${y}" stroke="${t.grid}"/><text x="${L - 6}" y="${y + 4}" fill="${t.mut}" font-size="10" text-anchor="end">${fmt(v / 1000)}k</text>`; }
   flujo.forEach((f, i) => { const y0 = Y(0), y1 = Y(f.acum), x = L + i * bw + 1.5; s += `<rect x="${x}" y="${Math.min(y0, y1)}" width="${bw - 3}" height="${Math.max(1, Math.abs(y1 - y0))}" rx="2" fill="${f.acum < 0 ? t.neg : t.b}" opacity="0.9"/>`; if (i % 5 === 0) s += `<text x="${x + bw / 2}" y="${h - 8}" fill="${t.mut}" font-size="10.5" text-anchor="middle">${f.y}</text>`; });
   s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="${t.txt}" stroke-width="1.2"/>`;
@@ -353,9 +353,9 @@ function cashChart(flujo, { theme = "dark", w = 640, h = 270, payback = null } =
   s += `<text x="${w - R}" y="${T - 6}" fill="${t.mut}" font-size="10" text-anchor="end">MXN acumulados · eje x: años</text>`;
   return s + `</svg>`;
 }
-function donut(parts, { theme = "dark", w = 320, h = 200 } = {}) {
+function donut(parts, { theme = "light", w = 320, h = 200 } = {}) {
   const t = TH[theme], cx = 95, cy = h / 2, r = 72, ri = 44, tot = parts.reduce((s, p) => s + p.v, 0) || 1;
-  let a0 = -Math.PI / 2, s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">`;
+  let a0 = -Math.PI / 2, s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Archivo,Arial,sans-serif">`;
   parts.forEach((p, i) => {
     const a1 = a0 + 2 * Math.PI * p.v / tot, lg = a1 - a0 > Math.PI ? 1 : 0;
     const P = (a, rr) => `${cx + rr * Math.cos(a)},${cy + rr * Math.sin(a)}`;
@@ -365,9 +365,9 @@ function donut(parts, { theme = "dark", w = 320, h = 200 } = {}) {
   });
   return s + `</svg>`;
 }
-function stringSvg(cfg, pan, inv, { theme = "dark", w = 460 } = {}) {
+function stringSvg(cfg, pan, inv, { theme = "light", w = 460 } = {}) {
   const t = TH[theme], ns = cfg.ns, np = cfg.np, cw = Math.min(34, (w - 150) / ns - 6), chh = cw * 1.5, rowH = chh + 26, h = 30 + np * rowH + 10;
-  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">`;
+  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Archivo,Arial,sans-serif">`;
   s += `<text x="0" y="14" fill="${t.mut}" font-size="11">${np} cadena${np > 1 ? "s" : ""} × ${ns} paneles en serie = ${ns * np} paneles</text>`;
   const ix = w - 92, iy = 30, ih = np * rowH - 16;
   s += `<rect x="${ix}" y="${iy}" width="88" height="${ih}" rx="8" fill="none" stroke="${t.a}" stroke-width="2"/><text x="${ix + 44}" y="${iy + ih / 2 - 4}" fill="${t.txt}" font-size="11" text-anchor="middle" font-weight="700">Inversor</text><text x="${ix + 44}" y="${iy + ih / 2 + 11}" fill="${t.mut}" font-size="10" text-anchor="middle">${esc(inv.modelo)}</text>`;
@@ -375,7 +375,7 @@ function stringSvg(cfg, pan, inv, { theme = "dark", w = 460 } = {}) {
     const y = 30 + j * rowH;
     for (let i = 0; i < ns; i++) {
       const x = 4 + i * (cw + 6);
-      s += `<rect x="${x}" y="${y}" width="${cw}" height="${chh}" rx="3" fill="${theme === "dark" ? "#16213b" : "#EEF2FA"}" stroke="${t.a}" stroke-width="1.4"/>`;
+      s += `<rect x="${x}" y="${y}" width="${cw}" height="${chh}" rx="3" fill="${theme === "dark" ? "#16213b" : "#F4F7FB"}" stroke="${t.a}" stroke-width="1.4"/>`;
       s += `<line x1="${x + cw / 2}" y1="${y + 3}" x2="${x + cw / 2}" y2="${y + chh - 3}" stroke="${t.a}" stroke-width=".6" opacity=".6"/><line x1="${x + 3}" y1="${y + chh / 2}" x2="${x + cw - 3}" y2="${y + chh / 2}" stroke="${t.a}" stroke-width=".6" opacity=".6"/>`;
       if (i < ns - 1) s += `<line x1="${x + cw}" y1="${y + chh / 2}" x2="${x + cw + 6}" y2="${y + chh / 2}" stroke="${t.txt}" stroke-width="1.4"/>`;
     }
@@ -385,15 +385,15 @@ function stringSvg(cfg, pan, inv, { theme = "dark", w = 460 } = {}) {
   }
   return s + `</svg>`;
 }
-function bankSvg(nb, bat, { theme = "dark", w = 420 } = {}) {
+function bankSvg(nb, bat, { theme = "light", w = 420 } = {}) {
   const t = TH[theme], n = Math.min(nb, 8), bw = 46, gap = 14, h = 150;
-  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">`;
+  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Archivo,Arial,sans-serif">`;
   s += `<line x1="10" y1="22" x2="${10 + n * (bw + gap)}" y2="22" stroke="${t.neg}" stroke-width="2"/><text x="${14 + n * (bw + gap)}" y="26" fill="${t.neg}" font-size="11">+ ${bat.v} V</text>`;
   s += `<line x1="10" y1="128" x2="${10 + n * (bw + gap)}" y2="128" stroke="${t.txt}" stroke-width="2"/><text x="${14 + n * (bw + gap)}" y="132" fill="${t.txt}" font-size="11">−</text>`;
   for (let i = 0; i < n; i++) {
     const x = 16 + i * (bw + gap);
     s += `<line x1="${x + bw / 2}" y1="22" x2="${x + bw / 2}" y2="40" stroke="${t.neg}" stroke-width="1.6"/><line x1="${x + bw / 2}" y1="110" x2="${x + bw / 2}" y2="128" stroke="${t.txt}" stroke-width="1.6"/>`;
-    s += `<rect x="${x}" y="40" width="${bw}" height="70" rx="6" fill="${theme === "dark" ? "#16213b" : "#EEF2FA"}" stroke="${t.a}" stroke-width="1.6"/><text x="${x + bw / 2}" y="72" fill="${t.txt}" font-size="10.5" text-anchor="middle" font-weight="700">${bat.kwh}</text><text x="${x + bw / 2}" y="86" fill="${t.mut}" font-size="9" text-anchor="middle">kWh</text>`;
+    s += `<rect x="${x}" y="40" width="${bw}" height="70" rx="6" fill="${theme === "dark" ? "#16213b" : "#F4F7FB"}" stroke="${t.a}" stroke-width="1.6"/><text x="${x + bw / 2}" y="72" fill="${t.txt}" font-size="10.5" text-anchor="middle" font-weight="700">${bat.kwh}</text><text x="${x + bw / 2}" y="86" fill="${t.mut}" font-size="9" text-anchor="middle">kWh</text>`;
   }
   if (nb > n) s += `<text x="${16 + n * (bw + gap)}" y="80" fill="${t.mut}" font-size="11">+${nb - n}</text>`;
   s += `<text x="10" y="146" fill="${t.mut}" font-size="10.5">${nb} en paralelo (1S${nb}P): ${bat.v} V · ${nb * bat.ah} Ah · ${fmt(nb * bat.kwh, 2)} kWh</text>`;
@@ -402,7 +402,7 @@ function bankSvg(nb, bat, { theme = "dark", w = 420 } = {}) {
 function sistemaSvg(R, { theme = "light", w = 680 } = {}) {
   const t = TH[theme], h = 200, box = (x, y, bw, bh, a, b, c) => `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${theme === "dark" ? "#16213b" : "#FFF8E6"}" stroke="${c || t.a}" stroke-width="2"/><text x="${x + bw / 2}" y="${y + bh / 2 - 3}" fill="${t.txt}" font-size="12.5" font-weight="700" text-anchor="middle">${esc(a)}</text><text x="${x + bw / 2}" y="${y + bh / 2 + 13}" fill="${t.mut}" font-size="10.5" text-anchor="middle">${esc(b)}</text>`;
   const ar = (x1, y1, x2, y2, lab) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${t.txt}" stroke-width="1.6" marker-end="url(#ah)"/>${lab ? `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 6}" fill="${t.mut}" font-size="10" text-anchor="middle">${lab}</text>` : ""}`;
-  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${t.txt}"/></marker></defs>`;
+  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Archivo,Arial,sans-serif"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${t.txt}"/></marker></defs>`;
   s += box(10, 70, 170, 60, `Arreglo FV ${fmt(R.kwp, 2)} kWp`, `${R.n} × ${R.pan.pmax} W (${R.cfg.ns}S × ${R.cfg.np}P)`);
   s += box(255, 70, 170, 60, "Inversor híbrido", `${R.inv.modelo} · ${fmt(R.inv.pac / 1000, 1)} kW`);
   s += box(500, 10, 170, 52, "Aula (cargas CA)", `${fmt(R.pInst, 2)} kW · 220 V`);
@@ -540,7 +540,7 @@ function update() {
   /* Economía */
   $("#kpiEco").innerHTML = kpi("Inversión total (IVA incl.)", mxn(R.total), mxn(R.costoWp, 2) + " por W instalado") + kpi("Energía solar aprovechada", fmt(R.eAprov, 0) + " kWh/año", "equivale al " + fmt(R.coberturaReal * 100, 0) + "% del consumo del aula", "good") + kpi("Ahorro anual", mxn(R.ahorroAnio), mxn(R.ahorroMes) + " al mes en promedio", "good") + kpi("Recuperación simple", isFinite(R.payback) ? fmt(R.payback, 1) + " años" : "—", "inversión ÷ ahorro del año 1") + kpi("Recuperación con aumento de tarifa", R.payback2 ? fmt(R.payback2, 1) + " años" : "> 25 años", "+" + S.incTarifa + "%/año, −" + S.degradacion + "%/año paneles") + kpi("Beneficio neto a 25 años", mxn(R.beneficio25), "ahorro acumulado − inversión");
   $("#tblPresupuesto").innerHTML = budgetTable(R);
-  $("#chMensual").innerHTML = groupBars(MESES, [{ n:"Generación FV", v:R.genMes, c:TH.dark.a }, { n:"Consumo prom.", v:R.consMes, c:TH.dark.c }], { unit:"kWh/mes" });
+  $("#chMensual").innerHTML = groupBars(MESES, [{ n:"Generación FV", v:R.genMes, c:"#FFB81C" }, { n:"Consumo prom.", v:R.consMes, c:"#2D5BD8" }], { unit:"kWh/mes" });
   $("#chFlujo").innerHTML = cashChart(R.flujo, { payback: R.payback2 });
   $("#pasoEco").innerHTML = `<b>Procedimiento</b><ol>
     <li>${S.excedentes === "campus" ? `Energía aprovechada: toda la generación, <code>${fmt(R.eAprov, 0)} kWh/año</code>. El aula comparte medidor con el campus, así que lo que el aula no usa (tardes, fines de semana, vacaciones: ${fmt(R.excedente, 0)} kWh/año) lo consumen otros edificios y también se deja de comprar a CFE.` : `Energía aprovechada (medidor propio, los excedentes no se pagan): <code>min(E<sub>gen</sub>, E<sub>consumo</sub>) = min(${fmt(R.eGenAnio, 0)}, ${fmt(R.eAnio, 0)}) = ${fmt(R.eAprov, 0)} kWh/año</code>${R.excedente > 0 ? ` · se pierden ${fmt(R.excedente, 0)} kWh/año` : ""}.`}</li>
@@ -564,7 +564,7 @@ function fechaLarga(iso) {
 }
 function buildReport() {
   const R = compute(), p = R.pan, iv = R.inv, bt = R.bat;
-  const head = (tit) => `<div class="rh"><div class="rb"><img src="./logo.svg" alt="">DON <span>WATT</span></div><small>${esc(S.proyecto)} · Folio ${esc(S.folio)}</small></div>`;
+  const head = (tit) => `<div class="rh"><div class="rb"><img src="./logo.svg" alt="">Don Watt</div><small>${esc(S.proyecto)} · Folio ${esc(S.folio)}</small></div>`;
   const foot = (n) => `<div class="rf"><span>Don Watt · Ingeniería y consultoría solar · ${esc(S.alumno)} (${esc(S.matricula)})</span><span>Propuesta preliminar · ${fechaLarga(S.fecha)} · Sección ${n}</span></div>`;
   const estTx = { ok:"todos los límites eléctricos se cumplen", warn:"el sistema funciona con observaciones menores", bad:"hay límites eléctricos que no se cumplen y deben corregirse" }[R.estado];
   const chk = e => `<span class="${e}">${{ ok:"✓ Cumple", warn:"⚠ Revisar", bad:"✕ No cumple", info:"ℹ Nota" }[e]}</span>`;
@@ -572,7 +572,7 @@ function buildReport() {
   let h = "";
   /* Portada */
   h += `<div class="pg"><div class="cover"><div class="sunglow"></div>
-    <div class="logo"><img src="./logo.svg" alt="Logo Don Watt"><div>DON <span>WATT</span><small>INGENIERÍA Y CONSULTORÍA SOLAR</small></div></div>
+    <div class="logo"><img src="./logo.svg" alt="Logo Don Watt"><div>Don Watt<small>Ingeniería y consultoría solar</small></div></div>
     <div><div class="tag">Propuesta técnico-comercial</div>
       <h1>${esc(S.proyecto)}<br><span>${fmt(R.kwp, 2)} kWp + ${fmt(R.bankKwh, 2)} kWh de respaldo</span></h1>
       <div class="bar"></div>
@@ -642,7 +642,7 @@ function buildReport() {
       <tr><td>Potencia (P = V × I)</td><td class="r">${p.pmax} W</td><td class="r">${fmt(R.cfg.pArr)} W</td><td class="r">—</td></tr></tbody></table>
     <h3>Banco de baterías</h3>
     <p>Respaldo de ${fmt(R.pResp * 1000)} W durante ${S.autonomia} h → ${fmt(R.eResp, 2)} kWh útiles → ${fmt(R.eBatNomReq, 2)} kWh nominales (DoD ${bt.dod * 100}%, η batería ${R.etaB * 100}%, η inversor ${fmt(iv.eff * 100, 0)}%) → <b>${R.nb} baterías de ${bt.kwh} kWh en paralelo</b>: ${bt.v} V, ${R.bankAh} Ah, ${fmt(R.bankKwh, 2)} kWh. Autonomía real: <b>${fmt(R.autResp, 1)} h</b> con las cargas respaldadas (${fmt(R.autAula, 1)} h si se conectara toda el aula). Corriente de descarga ${fmt(R.iDescarga, 1)} A (límite ${Math.min(iv.iBat, R.iBancoMax)} A).</p>
-    <div class="fig" style="max-width:430px">${bankSvg(R.nb, bt, { theme:"light", w:520 })}<div class="cap">Figura 4. Banco de baterías: en paralelo se conserva el voltaje y se suman los amperes-hora.</div></div>
+    <div class="fig" style="max-width:340px">${bankSvg(R.nb, bt, { theme:"light", w:520 })}<div class="cap">Figura 4. Banco de baterías: en paralelo se conserva el voltaje y se suman los amperes-hora.</div></div>
     ${foot(3)}</div>
     <div class="pg">${head()}<h2><span class="num">3</span>Verificación de compatibilidad eléctrica</h2>
     <p>Se compara cada valor del arreglo fotovoltaico, corregido por temperatura, contra los límites de la hoja de datos del inversor ${iv.marca} ${iv.modelo}. Resultado general: <b>${estTx}</b>.</p>
